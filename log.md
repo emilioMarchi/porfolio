@@ -1,25 +1,20 @@
-# Configuración CORS para Cloudflare R2
+﻿# Log
 
-Para solucionar el error de CORS al subir archivos directamente a R2 desde el frontend, configura la siguiente política CORS en la configuración de tu Bucket dentro del panel de Cloudflare R2 (Pestaña "Settings" -> "CORS Policy"):
+## 2026-08-25 — Error al guardar proyecto con galería de imágenes
 
-```json
-[
-  {
-    "AllowedOrigins": [
-      "http://localhost:3000",
-      "http://127.0.0.1:3000"
-    ],
-    "AllowedMethods": ["PUT", "GET", "HEAD", "OPTIONS"],
-    "AllowedHeaders": ["*"],
-    "ExposeHeaders": [],
-    "MaxAgeSeconds": 3000
-  }
-]
+```
+Could not find the 'images' column of 'projects' in the schema cache
 ```
 
-## Pasos para aplicar:
-1. Inicia sesión en Cloudflare.
-2. Ve a **R2** -> Selecciona tu Bucket.
-3. Haz clic en **Settings** (Configuración).
-4. Busca **CORS Policy** y haz clic en **Add CORS Policy** (o **Edit CORS Policy**).
-5. Pega el bloque JSON de arriba y presiona **Save** (Guardar).
+**Causa:** la tabla `projects` todavía no tiene la columna `images` en Supabase. El código ya la usa (panel admin + front), pero falta aplicar la migración en la base de datos.
+
+**Solución:** ejecutar en el SQL Editor de Supabase:
+
+```sql
+alter table public.projects
+  add column if not exists images text[] default '{}'::text[] not null;
+```
+
+(Es el mismo contenido del archivo `supabase-migration-001-project-images.sql`. Si PostgREST sigue sin reconocer la columna después de ejecutarlo, recargar el schema cache desde Dashboard → Settings → API o esperar unos segundos.)
+
+No hay que cambiar nada más en el código.

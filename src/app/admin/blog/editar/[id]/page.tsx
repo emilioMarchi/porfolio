@@ -2,7 +2,7 @@
 
 import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { createClient } from '@/utils/supabase/client';
 import Link from 'next/link';
 
 interface BlogPostPageProps {
@@ -10,6 +10,7 @@ interface BlogPostPageProps {
 }
 
 export default function EditBlogPostPage({ params }: BlogPostPageProps) {
+  const supabase = createClient();
   const router = useRouter();
   const { id } = use(params);
   const [loading, setLoading] = useState(true);

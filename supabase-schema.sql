@@ -36,6 +36,7 @@ create table public.projects (
   demo_url text, -- URL específica del demo en producción (solicitada por el usuario)
   github_url text, -- URL del repositorio
   technologies text[] default '{}'::text[] not null, -- Stack tecnológico utilizado
+  images text[] default '{}'::text[] not null, -- Galería de imágenes del proyecto (URLs públicas de R2)
   featured boolean default false not null -- Si se destaca en la home
 );
 

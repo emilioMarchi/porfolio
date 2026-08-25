@@ -12,36 +12,54 @@ export default function Experience() {
   const timeline: TimelineItem[] = [
     {
       type: 'work',
-      title: 'Desarrollador Full Stack Freelance',
-      subtitle: 'Proyectos Independientes',
-      date: '2024 - Presente',
+      title: 'Desarrollador / Prototipado en IA',
+      subtitle: 'OVNI Studio · Porfolio / Laboratorio de Investigación y Prototipado Técnico',
+      date: '2025 - Actualidad',
       description:
-        'Desarrollo de aplicaciones web modernas usando Next.js, integrando Supabase como backend y Cloudflare R2 para almacenamiento. Optimización SEO y de rendimiento.',
+        'Diseño e integración de flujos RAG (Generación Aumentada por Recuperación) y búsqueda semántica sobre bases vectoriales con gestión dinámica de contexto. Desarrollo de arneses de ejecución, agentes autónomos y asistentes en tiempo real. Creación de paneles de control y aplicaciones web inteligentes para testeo técnico continuo.',
     },
     {
       type: 'work',
-      title: 'Desarrollador Frontend Junior',
-      subtitle: 'Agencia Digital TecnoWeb',
-      date: '2023 - 2024',
+      title: 'Desarrollador Freelance / Profesional Independiente',
+      subtitle: 'Desarrollo Web',
+      date: '2022 - Actualidad',
       description:
-        'Maquetación responsiva de sitios web corporativos y e-commerce con React y Tailwind CSS. Colaboración estrecha con equipos de diseño UI/UX.',
+        'Construcción integral de aplicaciones web responsivas (Fullstack). Despliegue de infraestructura en la nube, diseño y modelado de bases de datos relacionales, desarrollo de APIs y consumo de servicios cloud.',
     },
     {
       type: 'education',
-      title: 'Tecnicatura en Programación / Ingeniería de Software',
-      subtitle: 'Universidad Tecnológica',
-      date: '2021 - 2023',
+      title: 'Taller de Inteligencia Artificial Local Privada y RAG',
+      subtitle: 'UTN (Universidad Tecnológica Nacional)',
+      date: 'En curso',
       description:
-        'Formación teórica y práctica en estructuras de datos, algoritmos, bases de datos relacionales y desarrollo ágil de software.',
+        'Formación especializada en la implementación y ejecución de LMs locales, procesamiento de contexto privado y tecnologías de búsqueda semántica (RAG).',
+    },
+    {
+      type: 'education',
+      title: 'Curso de Desarrollo Fullstack',
+      subtitle: 'Coderhouse',
+      date: '2022',
+      description:
+        'Formación práctica en maquetación frontend, programación backend, bases de datos y despliegue de aplicaciones en producción.',
+    },
+    {
+      type: 'education',
+      title: 'Formación Autodidacta',
+      subtitle: 'Arquitectura de software, LMs locales, orquestación de agentes y automatización',
+      date: 'Constante',
+      description:
+        'Investigación continua sobre optimización de pipelines, integraciones de modelos locales de IA, lógica de agentes autónomos y arquitecturas de software robustas.',
     },
   ];
 
   return (
-    <section id="experiencia" className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section id="experiencia" className="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 animate-fade-in">
       <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight">Experiencia & Educación</h2>
+        <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent">
+          Experiencia & Formación
+        </h2>
         <p className="text-zinc-400 text-sm max-w-md mx-auto">
-          Mi trayectoria profesional e hitos académicos a lo largo de mi carrera en tecnología.
+          Trayectoria profesional en desarrollo de software y mis hitos de aprendizaje continuo.
         </p>
       </div>
 
@@ -75,15 +93,15 @@ export default function Experience() {
         <div className="p-6 rounded-2xl bg-gradient-to-r from-zinc-900 to-zinc-950 border border-zinc-850 max-w-md mx-auto space-y-4">
           <h3 className="font-bold text-base">¿Quieres conocer más detalles?</h3>
           <p className="text-zinc-400 text-xs leading-relaxed">
-            Puedes descargar mi currículum en formato PDF. Se actualiza periódicamente desde el panel administrativo.
+            Puedes visualizar o descargar mi currículum completo en formato PDF, actualizado dinámicamente desde el panel administrativo.
           </p>
           <a
             href="/cv.pdf"
             target="_blank"
-            download
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold text-zinc-950 bg-emerald-400 hover:bg-emerald-350 transition duration-200"
           >
-            <Download className="w-4 h-4" /> Descargar CV (PDF)
+            <Download className="w-4 h-4" /> Ver / Descargar CV (PDF)
           </a>
         </div>
       </div>

@@ -13,19 +13,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Emiliano | Desarrollador Web Full Stack",
-  description: "Portafolio profesional de Emiliano, Desarrollador Web Full Stack. Proyectos interactivos, desarrollo web moderno y artículos técnicos.",
-  keywords: ["Desarrollador Web", "Full Stack", "React", "Next.js", "Supabase", "Tailwind CSS", "Portfolio"],
-  authors: [{ name: "Emiliano" }],
+  title: "Emilio Marchi | Desarrollador & Prototipado IA",
+  description: "Portafolio de Emilio Marchi — Desarrollo web, prototipado en IA y laboratorio OVNI Studio. Santa Fe, Argentina.",
+  keywords: ["Desarrollador Web", "IA", "RAG", "React", "Next.js", "OVNI Studio", "Emilio Marchi"],
+  authors: [{ name: "Emilio Marchi" }],
   openGraph: {
-    title: "Emiliano | Desarrollador Web Full Stack",
-    description: "Portafolio profesional de Emiliano. Explora mis proyectos y artículos.",
+    title: "Emilio Marchi | Desarrollador & Prototipado IA",
+    description: "Portafolio de Emilio Marchi — Desarrollo web, prototipado en IA y laboratorio OVNI Studio.",
     type: "website",
     locale: "es_ES",
   },
 };
-
-import CommandPalette from "@/components/CommandPalette";
 
 export default function RootLayout({
   children,
@@ -33,10 +31,34 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} dark`} suppressHydrationWarning>
-      <body className="bg-zinc-950 text-zinc-100 min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-400">
+    <html
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Script inline para evitar flash de tema incorrecto */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var stored = localStorage.getItem('theme');
+                  if (stored === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else if (stored === 'light') {
+                    document.documentElement.classList.remove('dark');
+                  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.classList.add('dark');
+                  }
+                } catch(e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="min-h-screen antialiased">
         {children}
-        <CommandPalette />
       </body>
     </html>
   );
