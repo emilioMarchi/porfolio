@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sun, Moon, User, Briefcase, Layers, BookOpen, Mail, Cpu, LayoutDashboard } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '@/components/SocialIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from '@/components/SocialIcons';
 
 // Secciones
 import HomeSection from '@/components/sections/HomeSection';
@@ -128,11 +128,14 @@ export default function PortfolioSPA({ projects }: PortfolioSPAProps) {
         {/* Footer del sidebar */}
         <div className="space-y-4">
           <div className="flex items-center gap-3 px-2 text-text-tertiary">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
+            <a href="https://github.com/emilioMarchi" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
               <GithubIcon className="w-4 h-4" />
             </a>
             <a href="https://www.linkedin.com/in/emilio-marchi/" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
               <LinkedinIcon className="w-4 h-4" />
+            </a>
+            <a href="https://www.instagram.com/ovnistudio_ar/" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
+              <InstagramIcon className="w-4 h-4" />
             </a>
           </div>
 

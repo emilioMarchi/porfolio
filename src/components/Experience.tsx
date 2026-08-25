@@ -96,7 +96,7 @@ export default function Experience() {
             Puedes visualizar o descargar mi currículum completo en formato PDF, actualizado dinámicamente desde el panel administrativo.
           </p>
           <a
-            href="/cv.pdf"
+            href="/api/cv"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold text-zinc-950 bg-emerald-400 hover:bg-emerald-350 transition duration-200"

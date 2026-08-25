@@ -100,7 +100,7 @@ export default function ExperienceSection() {
             Descarga mi CV completo actualizado.
           </p>
           <a
-            href="/cv.pdf"
+            href="/api/cv"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[12px] font-semibold bg-accent text-white hover:bg-accent-hover transition"

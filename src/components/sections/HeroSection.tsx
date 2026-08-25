@@ -39,7 +39,7 @@ export default function HeroSection() {
             Disponible para proyectos
           </span>
           <a
-            href="/cv.pdf"
+            href="/api/cv"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border text-text-tertiary text-[11px] font-medium hover:text-text-primary hover:border-border-hover transition"

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin, Mail, Layers, Cpu, Code2 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '@/components/SocialIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from '@/components/SocialIcons';
 
 export default function Hero() {
   return (
@@ -104,7 +104,7 @@ export default function Hero() {
               className="flex gap-4 pt-3 text-zinc-500"
             >
               <a
-                href="https://github.com"
+                href="https://github.com/emilioMarchi"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-emerald-400 transition"
@@ -118,6 +118,14 @@ export default function Hero() {
                 className="hover:text-emerald-400 transition"
               >
                 <LinkedinIcon className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.instagram.com/ovnistudio_ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-emerald-400 transition"
+              >
+                <InstagramIcon className="w-5 h-5" />
               </a>
             </motion.div>
           </div>

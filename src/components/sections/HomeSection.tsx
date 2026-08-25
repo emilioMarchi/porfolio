@@ -7,7 +7,7 @@ import {
   Code2, BookOpen, Send, ArrowRight, ExternalLink,
   Calendar, GraduationCap, Server, Paintbrush, Database,
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '@/components/SocialIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from '@/components/SocialIcons';
 
 type SectionId = 'inicio' | 'proyectos' | 'habilidades' | 'experiencia' | 'blog' | 'contacto';
 
@@ -150,7 +150,7 @@ export default function HomeSection({ initialProjects, onNavigate, onOpenProject
                 Disponible
               </span>
               <a
-                href="/cv.pdf"
+                href="/api/cv"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-text-tertiary text-xs font-medium hover:text-text-primary hover:border-border-hover transition"
@@ -159,11 +159,14 @@ export default function HomeSection({ initialProjects, onNavigate, onOpenProject
                 Descargar CV
               </a>
               <div className="flex items-center gap-3 ml-1 text-text-tertiary">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
+                <a href="https://github.com/emilioMarchi" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
                   <GithubIcon className="w-4 h-4" />
                 </a>
                 <a href="https://www.linkedin.com/in/emilio-marchi/" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
                   <LinkedinIcon className="w-4 h-4" />
+                </a>
+                <a href="https://www.instagram.com/ovnistudio_ar/" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">
+                  <InstagramIcon className="w-4 h-4" />
                 </a>
               </div>
             </div>
