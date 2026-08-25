@@ -804,7 +804,7 @@ export default function AdminDashboard() {
                 {cvUrl && (
                   <div className="p-3 bg-bg-secondary rounded-xl border border-border flex items-center justify-between gap-2">
                     <span className="text-xs text-text-secondary truncate">CV Actual subido</span>
-                    <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover transition">
+                    <a href="/api/cv" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover transition">
                       <ExternalLink className="w-3 h-3" /> Ver PDF
                     </a>
                   </div>
