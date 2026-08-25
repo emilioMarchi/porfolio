@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import { GithubIcon } from '@/components/SocialIcons';
 
 interface Project {
   id: string;
@@ -128,7 +129,7 @@ export default function ProjectGrid({ initialProjects }: ProjectGridProps) {
                     rel="noopener noreferrer"
                     className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 transition"
                   >
-                    <Github className="w-3.5 h-3.5" /> Código
+                    <GithubIcon className="w-3.5 h-3.5" /> Código
                   </a>
                 )}
               </div>

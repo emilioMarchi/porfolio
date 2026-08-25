@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Instagram, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from '@/components/SocialIcons';
 
 export default function Hero() {
   return (
@@ -74,13 +75,13 @@ export default function Hero() {
           className="flex justify-center gap-6 pt-8 text-zinc-500"
         >
           <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition">
-            <Github className="w-5 h-5" />
+            <GithubIcon className="w-5 h-5" />
           </a>
           <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition">
-            <Linkedin className="w-5 h-5" />
+            <LinkedinIcon className="w-5 h-5" />
           </a>
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition">
-            <Instagram className="w-5 h-5" />
+            <InstagramIcon className="w-5 h-5" />
           </a>
         </motion.div>
       </div>

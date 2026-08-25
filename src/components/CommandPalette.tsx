@@ -10,10 +10,15 @@ interface SearchItem {
 }
 
 export default function CommandPalette() {
+  const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const items: SearchItem[] = [
     { name: 'Ir a Inicio', category: 'Navegación', href: '#inicio' },
@@ -79,6 +84,8 @@ export default function CommandPalette() {
       window.location.href = href;
     }
   };
+
+  if (!mounted) return null;
 
   if (!isOpen) {
     // Retornamos un botón flotante discreto o un indicador de atajo en la esquina inferior derecha.

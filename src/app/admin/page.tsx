@@ -109,15 +109,15 @@ export default async function AdminDashboard() {
             </div>
 
             <div className="p-6 rounded-xl bg-zinc-900 border border-zinc-800 space-y-4">
-              <h2 className="text-lg font-bold">Publicaciones del Vlog</h2>
+              <h2 className="text-lg font-bold">Publicaciones del Blog</h2>
               <p className="text-xs text-zinc-400">
-                Escribe entradas en Markdown para el Vlog del portafolio.
+                Escribe entradas en Markdown para el Blog del portafolio.
               </p>
               <Link
-                href="/admin/vlog"
+                href="/admin/blog"
                 className="block text-center px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
               >
-                Ir a Vlog
+                Ir a Blog
               </Link>
             </div>
           </aside>

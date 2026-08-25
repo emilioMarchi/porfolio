@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Terminal } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,18 +18,21 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const isHome = pathname === '/';
+
   const navLinks = [
-    { name: 'Inicio', href: '#inicio' },
-    { name: 'Proyectos', href: '#proyectos' },
-    { name: 'Habilidades', href: '#habilidades' },
-    { name: 'Experiencia', href: '#experiencia' },
-    { name: 'Contacto', href: '#contacto' },
+    { name: 'Inicio', href: isHome ? '#inicio' : '/#inicio' },
+    { name: 'Proyectos', href: isHome ? '#proyectos' : '/#proyectos' },
+    { name: 'Habilidades', href: isHome ? '#habilidades' : '/#habilidades' },
+    { name: 'Experiencia', href: isHome ? '#experiencia' : '/#experiencia' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Contacto', href: isHome ? '#contacto' : '/#contacto' },
   ];
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        scrolled || !isHome
           ? 'bg-zinc-950/80 backdrop-blur-md border-b border-zinc-900 py-3 shadow-lg'
           : 'bg-transparent py-5'
       }`}
@@ -45,13 +50,13 @@ export default function Navbar() {
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 className="text-sm font-medium text-zinc-400 hover:text-emerald-400 transition duration-200"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
             <a
               href="#cv"
@@ -77,14 +82,14 @@ export default function Navbar() {
       {isOpen && (
         <div className="md:hidden bg-zinc-950/95 backdrop-blur-md border-b border-zinc-900 px-4 pt-2 pb-6 space-y-3">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
               className="block px-3 py-2 rounded-lg text-base font-medium text-zinc-400 hover:text-emerald-400 hover:bg-zinc-900/55 transition"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
           <a
             href="#cv"
